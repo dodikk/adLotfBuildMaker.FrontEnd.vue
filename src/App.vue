@@ -11,56 +11,40 @@
   </div>
   <div v-else>
     <ul>
-      <li v-for="singleRune in runes">
+      <li v-for="singleRune in runes" :key="singleRune.Id">
         {{ singleRune.Name }}
       </li>
     </ul>
   </div>
 </template>
 
-<style scoped></style>
-
 <script setup lang="ts">
 import axios from "axios";
-import { defineComponent } from "vue";
-import { type RuneDto } from "./DTOs/Rune";
+import { ref, onMounted } from "vue";
+import type { RuneDto } from "./DTOs/Rune";
 
-const API_HOST = import.meta.env.VITE_API_BASE_URL;
+// Define reactive data
+const runes = ref<RuneDto[]>();
+const errorText = ref("");
+const isShowError = ref(false);
 
-defineComponent({
-  name: "App",
-  data: () => {
-    return {
-      runes: [] as RuneDto[],
-      errorText: "",
-      isShowError: false,
-    };
-  },
-  methods: {
-    async loadRunes() {
-      // TODO: extract API to a dedicated layer
-
-      try {
-        const response = await axios.get(`${API_HOST}/api/v1/runes`);
-
-        if (response.status == 200) {
-          this.runes = response.data;
-          this.errorText = "";
-          this.isShowError = false;
-        } else {
-          this.runes = [];
-          this.errorText = response.statusText;
-          this.isShowError = true;
-        }
-      } catch (e) {
-        this.runes = [];
-        this.errorText = (e as Error).message;
-        this.isShowError = true;
-      }
-    },
-  },
-  mounted() {
-    this.loadRunes();
-  },
+// Load runes on mount
+onMounted(() => {
+  loadRunes();
 });
+
+async function loadRunes() {
+  const API_HOST = import.meta.env.VITE_API_BASE_URL;
+
+  try {
+    const response = await axios.get(`${API_HOST}/api/v1/runes`);
+    runes.value = response.data;
+    errorText.value = "";
+    isShowError.value = false;
+  } catch (e) {
+    runes.value = [];
+    errorText.value = (e as Error).message;
+    isShowError.value = true;
+  }
+}
 </script>
