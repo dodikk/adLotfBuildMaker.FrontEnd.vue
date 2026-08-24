@@ -10,6 +10,7 @@
     <p>Error: {{ errorText }}</p>
   </div>
   <div v-else>
+    <p>Runes:</p>
     <ul>
       <li v-for="singleRune in runes" :key="singleRune.id">
         {{ singleRune.name }}
