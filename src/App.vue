@@ -11,11 +11,21 @@
   </div>
   <div v-else>
     <p>Runes:</p>
-    <ul>
-      <li v-for="singleRune in runes" :key="singleRune.id">
-        {{ singleRune.name }}
-      </li>
-    </ul>
+
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Shape</th>
+        <th>Weapon Effect</th>
+        <th>Shield Effect</th>
+      </tr>
+      <tr v-for="singleRune in runes" :key="singleRune.id">
+        <td>{{ singleRune.name }}</td>
+        <td>{{ singleRune.runeShape }}</td>
+        <td>{{ singleRune.weaponEffectText }}</td>
+        <td>{{ singleRune.shieldEffectText }}</td>
+      </tr>
+    </table>
   </div>
 </template>
 
