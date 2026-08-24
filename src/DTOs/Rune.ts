@@ -1,6 +1,6 @@
 import { type RuneShape } from "./RuneShapeEnum";
 
-export default interface RuneDto {
+export interface RuneDto {
   Id: string;
   RuneShape: RuneShape;
   Name: string;
