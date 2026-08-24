@@ -38,9 +38,15 @@ async function loadRunes() {
 
   try {
     const response = await axios.get(`${API_HOST}/api/v1/runes`);
-    runes.value = response.data;
-    errorText.value = "";
-    isShowError.value = false;
+    if (response.status == 200) {
+      runes.value = response.data;
+      errorText.value = "";
+      isShowError.value = false;
+    } else {
+      runes.value = [];
+      errorText.value = response.statusText;
+      isShowError.value = true;
+    }
   } catch (e) {
     runes.value = [];
     errorText.value = (e as Error).message;
