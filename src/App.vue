@@ -1,17 +1,10 @@
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit
-    <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to
-    read the documentation
-  </p>
+  <h3>Runes:</h3>
 
   <div v-if="isShowError">
     <p>Error: {{ errorText }}</p>
   </div>
   <div v-else>
-    <p>Runes:</p>
-
     <table>
       <tr>
         <th>Name</th>
