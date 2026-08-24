@@ -11,8 +11,8 @@
   </div>
   <div v-else>
     <ul>
-      <li v-for="singleRune in runes" :key="singleRune.Id">
-        {{ singleRune.Name }}
+      <li v-for="singleRune in runes" :key="singleRune.id">
+        {{ singleRune.name }}
       </li>
     </ul>
   </div>
@@ -34,7 +34,8 @@ onMounted(() => {
 });
 
 async function loadRunes() {
-  const API_HOST = import.meta.env.VITE_API_BASE_URL;
+  const DEV_API_HOST = "http://localhost:5082";
+  const API_HOST = import.meta.env.VITE_API_BASE_URL || DEV_API_HOST;
 
   try {
     const response = await axios.get(`${API_HOST}/api/v1/runes`);

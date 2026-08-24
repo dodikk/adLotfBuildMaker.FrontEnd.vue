@@ -1,9 +1,13 @@
 import { type RuneShape } from "./RuneShapeEnum";
 
 export interface RuneDto {
-  Id: string;
-  RuneShape: RuneShape;
-  Name: string;
-  WeaponEffectText: string;
-  ShieldEffectText: string;
+  //
+  //   names are case-sensitive
+  // , should match json exactly
+  //
+  id: string;
+  runeShape: RuneShape;
+  name: string;
+  weaponEffectText: string;
+  shieldEffectText: string;
 }
