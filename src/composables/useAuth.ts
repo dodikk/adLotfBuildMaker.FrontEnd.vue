@@ -9,9 +9,16 @@ import {
 } from "oidc-client-ts";
 import { ref, readonly, computed } from "vue";
 
+// TODO: use .env or similar tools when deploying to azure
+//       ok for local learning
+// copied from aspire dashboard
+//
+const localDevKeyCloakHost = "https://localhost:8080";
+const keycloakUrl = `${localDevKeyCloakHost}/realms/adLotfBuildMaker`;
+
 const settings: UserManagerSettings = {
-  authority: "https://keycloak.example.com/realms/YOUR_REALM",
-  client_id: "vue-app",
+  authority: keycloakUrl,
+  client_id: "adlotfbuildmaker-vue-app",
   redirect_uri: window.location.origin + "/",
   post_logout_redirect_uri: window.location.origin + "/",
   scope: "openid email profile",
