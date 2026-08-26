@@ -14,7 +14,12 @@ import { ref, readonly, computed } from "vue";
 // copied from aspire dashboard
 //
 const localDevKeyCloakHost = "https://localhost:8080";
-const keycloakUrl = `${localDevKeyCloakHost}/realms/adLotfBuildMaker`;
+
+//
+// Note: realm name MUST be lowercase.
+//       Otherwise keycloak rejects it.
+//
+const keycloakUrl = `${localDevKeyCloakHost}/realms/adlotfbuildmaker`;
 
 const settings: UserManagerSettings = {
   authority: keycloakUrl,
