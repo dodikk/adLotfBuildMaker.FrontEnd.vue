@@ -1,4 +1,15 @@
 <template>
+  <div class="login_container">
+    <div v-if="isAuthenticated">
+      <p>Signed in as {{ user?.profile?.name }}</p>
+      <p>Email: {{ user?.profile?.email }}</p>
+      <button @click="onLogoutButtonPressed">Sign out</button>
+    </div>
+    <div v-else>
+      <button @click="onLoginButtonPressed">Login</button>
+    </div>
+  </div>
+
   <h3>Runes:</h3>
 
   <div v-if="isShowError">
@@ -26,16 +37,39 @@
 import axios from "axios";
 import { ref, onMounted } from "vue";
 import type { RuneDto } from "./DTOs/Rune";
+import { initAuth, useAuth } from "@/composables/useAuth";
 
 // Define reactive data
 const runes = ref<RuneDto[]>();
 const errorText = ref("");
 const isShowError = ref(false);
 
-// Load runes on mount
-onMounted(() => {
+const {
+  isLoading: isAuthLoading,
+  isAuthenticated,
+  user,
+  signIn,
+  signOut,
+} = useAuth();
+
+onMounted(async () => {
+  await initAuth();
+  //
+  // const requiresAuth = router.currentRoute.value.meta.requiresAuth;
+  // if (requiresAuth && !isAuthenticated.value) {
+  //   await signIn();
+  // }
+  //
   loadRunes();
 });
+
+function onLoginButtonPressed() {
+  signIn();
+}
+
+function onLogoutButtonPressed() {
+  signOut();
+}
 
 async function loadRunes() {
   const DEV_API_HOST = "http://localhost:5082";
