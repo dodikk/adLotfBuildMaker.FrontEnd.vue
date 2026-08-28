@@ -15,7 +15,16 @@
         <th>Shield Effect</th>
       </tr>
       <tr v-for="singleRune in runes" :key="singleRune.id">
-        <td>{{ singleRune.name }}</td>
+        <td>
+          <router-link
+            :to="{
+              name: 'RuneDetails',
+              params: { runeId: singleRune.id },
+            }"
+          >
+            {{ singleRune.name }}
+          </router-link>
+        </td>
         <td>{{ singleRune.runeShape }}</td>
         <td>{{ singleRune.weaponEffectText }}</td>
         <td>{{ singleRune.shieldEffectText }}</td>
