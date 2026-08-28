@@ -38,7 +38,6 @@ import LoginMenu from "@/features/login/LoginMenu.vue";
 import axios from "axios";
 import { ref, onMounted } from "vue";
 import type { RuneDto } from "@/DTOs/Rune";
-// import { initAuth, useAuth } from "@/composables/useAuth";
 
 // Define reactive data
 const runes = ref<RuneDto[]>();
@@ -46,13 +45,6 @@ const errorText = ref("");
 const isShowError = ref(false);
 
 onMounted(async () => {
-  //   await initAuth();
-  //
-  // const requiresAuth = router.currentRoute.value.meta.requiresAuth;
-  // if (requiresAuth && !isAuthenticated.value) {
-  //   await signIn();
-  // }
-  //
   loadRunes();
 });
 
