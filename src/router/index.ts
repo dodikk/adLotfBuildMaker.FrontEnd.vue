@@ -1,6 +1,6 @@
-import Home from "@/features/Home/Home.vue";
-import RuneListView from "@/features/RuneList.vue";
-import RuneDetailsView from "@/features/RuneDetails.vue";
+import Home from "@/features/home/Home.vue";
+import RuneListView from "@/features/runes/RuneList.vue";
+import RuneDetailsView from "@/features/runes/RuneDetails.vue";
 import { createMemoryHistory, createRouter } from "vue-router";
 
 export const router = createRouter({
