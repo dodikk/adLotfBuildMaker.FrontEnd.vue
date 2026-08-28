@@ -1,10 +1,10 @@
 import Home from "@/features/home/Home.vue";
 import RuneListView from "@/features/runes/RuneList.vue";
 import RuneDetailsView from "@/features/runes/RuneDetails.vue";
-import { createMemoryHistory, createRouter } from "vue-router";
+import { createWebHistory, createRouter } from "vue-router";
 
 export const router = createRouter({
-  history: createMemoryHistory(),
+  history: createWebHistory(),
   routes: [
     {
       path: "/",
