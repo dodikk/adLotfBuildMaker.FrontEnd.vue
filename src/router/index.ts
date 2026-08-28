@@ -20,6 +20,7 @@ export const router = createRouter({
       path: "/rune-details/:runeId",
       name: "RuneDetails",
       component: RuneDetailsView,
+      props: true,
     },
   ],
 });
