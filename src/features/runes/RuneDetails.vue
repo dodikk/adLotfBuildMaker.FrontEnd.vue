@@ -38,6 +38,9 @@ import type { RuneDto } from "@/DTOs/Rune";
 
 import { useRoute } from "vue-router";
 
+import { useForm } from "@vuehookform/core";
+import { z } from "zod";
+
 const route = useRoute();
 
 // Define reactive data
@@ -54,6 +57,10 @@ onMounted(async () => {
 });
 
 async function loadRunes() {
+  //
+  // TODO: 1. extract axios logic to apiService class
+  // TOOD: 2. add local caching sith "pinia" stores
+  //
   const DEV_API_HOST = "http://localhost:5082";
   const API_HOST = import.meta.env.VITE_API_BASE_URL || DEV_API_HOST;
 
