@@ -2,7 +2,8 @@
   <LoginMenu />
   <h1>Rune Details:</h1>
 
-  <form @submit="handleSubmit(onSubmit)" v-if="!!loadedRuneDetails">
+  <!-- <form @submit.prevent="handleSubmit(onSubmit)" v-if="!!loadedRuneDetails"> -->
+  <form v-if="!!loadedRuneDetails"></form>
     <table>
       <tr>
         <th></th>
@@ -75,7 +76,7 @@
 
     <br />
 
-    <button type="submit" v-if="isAuthenticated">
+    <button type="button" v-if="isAuthenticated" v-on:click="wrappedOnSubmit">
       {{ formState.isSubmitting ? "Submitting..." : "Save" }}
     </button>
 
@@ -108,19 +109,20 @@ import { z } from "zod";
 
 import { useToast } from "vue-toast-notification";
 
-const { isAuthenticated } = useAuth();
+const { isAuthenticated, user } = useAuth();
 const route = useRoute();
 
 const schema = z.object({
   name: z.string(),
   weaponEffectText: z.string(),
   shieldEffectText: z.string(),
-  runeShape: z.enum([
-    "strength_rune",
-    "dexterity_rune",
-    "radiance_rune",
-    "inferno_rune",
-  ]),
+  runeShape: z.string(),
+  // runeShape: z.enum([
+  //   "strength_rune",
+  //   "dexterity_rune",
+  //   "radiance_rune",
+  //   "inferno_rune",
+  // ]),
 });
 const {
   register: registerFormField,
@@ -180,8 +182,25 @@ async function loadRunes() {
   }
 }
 
+async function wrappedOnSubmit() {
+  await onSubmit(loadedRuneDetails.value!);
+}
+
 const onSubmit = async (data: z.infer<typeof schema>) => {
-  const response = await axios.put(
+  console.log("RuneDetails.onSubmit()");
+
+  //
+  // TODO: apply axios interceptor and token refreshing
+  // https://axios.rest/pages/advanced/authentication
+  //
+  const runesApi = axios.create({
+    baseURL: `${API_HOST}`,
+    headers: {
+      Authorization: `Bearer ${user.value?.access_token}`,
+    },
+  });
+
+  const response = await runesApi.put(
     `${API_HOST}/api/v1/runes/${route.params.runeId}`,
     data,
   );
@@ -195,7 +214,20 @@ const onSubmit = async (data: z.infer<typeof schema>) => {
 };
 
 async function deleteRuneAsync() {
-  const response = await axios.delete(
+  console.log("RuneDetails.onDelete()");
+
+  //
+  // TODO: apply axios interceptor and token refreshing
+  // https://axios.rest/pages/advanced/authentication
+  //
+  const runesApi = axios.create({
+    baseURL: `${API_HOST}`,
+    headers: {
+      Authorization: `Bearer ${user.value?.access_token}`,
+    },
+  });
+
+  const response = await runesApi.delete(
     `${API_HOST}/api/v1/runes/${route.params.runeId}`,
   );
 
