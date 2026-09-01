@@ -1,11 +1,11 @@
 <template>
-  <div v-if="isAuthenticated">
+  <div class="loginContainer" v-if="isAuthenticated">
     <p>Signed in as {{ user?.profile?.name }}</p>
     <p>Email: {{ user?.profile?.email }}</p>
-    <button @click="signOut">Sign out</button>
+    <button class="btnDelete" @click="signOut">Sign out</button>
   </div>
   <div v-else>
-    <button @click="signIn">Login</button>
+    <button class="btnSubmit" @click="signIn">Login</button>
   </div>
 </template>
 
@@ -25,3 +25,11 @@ onMounted(async () => {
   initAuth();
 });
 </script>
+
+<style lang="css" scoped>
+.loginContainer {
+  background-color: #f2f2f2;
+  width: 98%;
+  padding: 10px;
+}
+</style>

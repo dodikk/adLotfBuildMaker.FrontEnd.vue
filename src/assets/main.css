@@ -25,3 +25,27 @@ th {
   background-color: #04aa6d;
   color: white;
 }
+
+button {
+  font-size: 14px;
+  height: 40px;
+  min-width: 80px;
+  margin-left: 0px;
+  margin-right: 5px;
+
+  padding-left: 10px;
+  padding-right: 10px;
+
+  border-radius: 5px;
+  border: 0px;
+}
+
+.btnSubmit {
+  background-color: rgb(10, 166, 218);
+  color: white;
+}
+
+.btnDelete {
+  background-color: red;
+  color: white;
+}

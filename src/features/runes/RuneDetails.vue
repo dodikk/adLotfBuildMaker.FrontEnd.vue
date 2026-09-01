@@ -70,7 +70,7 @@
 
     <br />
 
-    <button type="submit" v-if="isAuthenticated">
+    <button type="submit" v-if="isAuthenticated" class="btnSubmit">
       {{ formState.isSubmitting ? "Submitting..." : "Save" }}
     </button>
 
@@ -78,6 +78,7 @@
       TODO: use proper CSS classes for styling
     -->
     <button
+      class="btnDelete"
       type="button"
       v-if="isAuthenticated"
       style="background-color: red"
