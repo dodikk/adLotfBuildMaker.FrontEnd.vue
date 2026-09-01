@@ -23,7 +23,8 @@ const keycloakUrl = `${localDevKeyCloakHost}/realms/adlotfbuildmaker`;
 
 const settings: UserManagerSettings = {
   authority: keycloakUrl,
-  client_id: "adlotfbuildmaker-vue-app",
+  // client_id: "adlotfbuildmaker-vue-app",
+  client_id: "adlotfbuildmaker-api",
   redirect_uri: window.location.origin + "/",
   post_logout_redirect_uri: window.location.origin + "/",
   scope: "openid email profile",
