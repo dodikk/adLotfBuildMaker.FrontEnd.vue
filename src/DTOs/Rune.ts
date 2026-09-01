@@ -11,3 +11,10 @@ export interface RuneDto {
   weaponEffectText: string;
   shieldEffectText: string;
 }
+
+export interface PutRuneDto {
+  runeShape: RuneShape;
+  name: string;
+  weaponEffectText: string;
+  shieldEffectText: string;
+}

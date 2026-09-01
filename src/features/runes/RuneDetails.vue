@@ -95,7 +95,7 @@ import axios from "axios";
 
 import { useAuth } from "@/composables/useAuth";
 import { ref, onMounted } from "vue";
-import type { RuneDto } from "@/DTOs/Rune";
+import type { PutRuneDto, RuneDto } from "@/DTOs/Rune";
 
 import { useRoute } from "vue-router";
 
@@ -103,6 +103,8 @@ import { useForm } from "@vuehookform/core";
 import { z } from "zod";
 
 import { useToast } from "vue-toast-notification";
+
+import * as runesApi from "@/services/RunesApi";
 
 const { isAuthenticated, user } = useAuth();
 const route = useRoute();
@@ -183,26 +185,12 @@ const wrappedHandleSubmit = (event: Event) => {
 };
 
 const onSubmit = async (data: z.infer<typeof schema>) => {
-  console.log("RuneDetails.onSubmit()", data);
+  const response = await runesApi.putRuneAsync(route.params.runeId, {
+    ...data,
+  } as PutRuneDto);
 
-  //
-  // TODO: apply axios interceptor and token refreshing
-  // https://axios.rest/pages/advanced/authentication
-  //
-  const runesApi = axios.create({
-    baseURL: `${API_HOST}`,
-    headers: {
-      Authorization: `Bearer ${user.value?.access_token}`,
-    },
-  });
-
-  const response = await runesApi.put(
-    `${API_HOST}/api/v1/runes/${route.params.runeId}`,
-    data,
-  );
-
-  if (response.status !== 204) {
-    toast.error(response.statusText);
+  if (response?.status !== 204) {
+    toast.error(response?.statusText || "unknown error");
     return;
   }
 
@@ -210,25 +198,10 @@ const onSubmit = async (data: z.infer<typeof schema>) => {
 };
 
 async function deleteRuneAsync() {
-  console.log("RuneDetails.onDelete()");
+  const response = await runesApi.deleteRuneAsync(route.params.runeId);
 
-  //
-  // TODO: apply axios interceptor and token refreshing
-  // https://axios.rest/pages/advanced/authentication
-  //
-  const runesApi = axios.create({
-    baseURL: `${API_HOST}`,
-    headers: {
-      Authorization: `Bearer ${user.value?.access_token}`,
-    },
-  });
-
-  const response = await runesApi.delete(
-    `${API_HOST}/api/v1/runes/${route.params.runeId}`,
-  );
-
-  if (response.status !== 204) {
-    toast.error(response.statusText);
+  if (response?.status !== 204) {
+    toast.error(response?.statusText || "unknown error");
     return;
   }
 
