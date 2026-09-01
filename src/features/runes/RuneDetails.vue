@@ -6,11 +6,6 @@
   <form v-if="!!loadedRuneDetails">
     <table>
       <tr>
-        <th></th>
-        <th></th>
-      </tr>
-
-      <tr>
         <td><label for="name">Name:</label></td>
         <td>
           <input
