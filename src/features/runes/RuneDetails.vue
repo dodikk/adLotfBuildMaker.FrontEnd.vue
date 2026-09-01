@@ -3,7 +3,7 @@
   <h1>Rune Details:</h1>
 
   <!-- <form @submit.prevent="handleSubmit(onSubmit)" v-if="!!loadedRuneDetails"> -->
-  <form v-if="!!loadedRuneDetails"></form>
+  <form v-if="!!loadedRuneDetails">
     <table>
       <tr>
         <th></th>
@@ -127,6 +127,7 @@ const schema = z.object({
 const {
   register: registerFormField,
   handleSubmit,
+  watch,
   formState,
   setValue: setFormValue,
 } = useForm({
@@ -182,8 +183,22 @@ async function loadRunes() {
   }
 }
 
+const editedFormValues = watch([
+  "name",
+  "runeShape",
+  "weaponEffectText",
+  "shieldEffectText",
+]);
 async function wrappedOnSubmit() {
-  await onSubmit(loadedRuneDetails.value!);
+  await onSubmit({
+    //
+    // TODO: remove casts and go back to handleSubmit()
+    //
+    name: editedFormValues.value.name || "",
+    runeShape: editedFormValues.value.runeShape || "",
+    weaponEffectText: editedFormValues.value.weaponEffectText || "",
+    shieldEffectText: editedFormValues.value.shieldEffectText || "",
+  });
 }
 
 const onSubmit = async (data: z.infer<typeof schema>) => {
