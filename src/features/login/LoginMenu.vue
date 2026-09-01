@@ -1,11 +1,14 @@
 <template>
-  <div class="loginContainer" v-if="isAuthenticated">
-    <p>Signed in as {{ user?.profile?.name }}</p>
-    <p>Email: {{ user?.profile?.email }}</p>
-    <button class="btnDelete" @click="signOut">Sign out</button>
-  </div>
-  <div v-else>
-    <button class="btnSubmit" @click="signIn">Login</button>
+  <div class="loginContainer">
+    <a href="/">Home</a>
+    <div v-if="isAuthenticated">
+      <p>Signed in as {{ user?.profile?.name }}</p>
+      <p>Email: {{ user?.profile?.email }}</p>
+      <button class="btnDelete" @click="signOut">Sign out</button>
+    </div>
+    <div v-else>
+      <button class="btnSubmit" @click="signIn">Login</button>
+    </div>
   </div>
 </template>
 
