@@ -176,21 +176,9 @@ async function loadRunes() {
   }
 }
 
-const wrappedHandleSubmit = (event) => {
-  console.log("RuneDetails.wrappedHandleSubmit: ", handleSubmit);
-  console.log("Event:", event); // Check if event is defined
-  console.log("Default prevented?", event.defaultPrevented); // Should be true
-
-  try {
-    console.log("[BEGIN] RuneDetails.handleSubmit()");
-    const tmpResult = handleSubmit(/*onValid:*/ onSubmit, (errors) => {
-      console.log("form validation error: ", errors);
-    });
-    tmpResult(event);
-    console.log("[END] RuneDetails.handleSubmit() ", tmpResult);
-  } catch (errSubmit) {
-    console.log("RuneDetails.handleSubmit error: ", errSubmit);
-  }
+const wrappedHandleSubmit = (event: Event) => {
+  const fDoSubmit = handleSubmit(onSubmit);
+  fDoSubmit(event);
 };
 
 const onSubmit = async (data: z.infer<typeof schema>) => {
