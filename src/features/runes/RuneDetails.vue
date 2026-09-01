@@ -2,8 +2,8 @@
   <LoginMenu />
   <h1>Rune Details:</h1>
 
-  <!-- <form @submit.prevent="handleSubmit(onSubmit)" v-if="!!loadedRuneDetails"> -->
-  <form v-if="!!loadedRuneDetails">
+  <form @submit.prevent="wrappedHandleSubmit" v-if="!!loadedRuneDetails">
+    <!-- <form v-if="!!loadedRuneDetails"> -->
     <table>
       <tr>
         <td><label for="name">Name:</label></td>
@@ -71,7 +71,8 @@
 
     <br />
 
-    <button type="button" v-if="isAuthenticated" v-on:click="wrappedOnSubmit">
+    <!-- <button type="button" v-if="isAuthenticated" v-on:click="wrappedOnSubmit"> -->
+    <button type="submit" v-if="isAuthenticated">
       {{ formState.isSubmitting ? "Submitting..." : "Save" }}
     </button>
 
@@ -127,7 +128,7 @@ const {
   setValue: setFormValue,
 } = useForm({
   schema,
-  mode: "onBlur", // Validate when fields lose focus
+  mode: "onChange", // Validate when fields lose focus
 });
 
 const toast = useToast();
@@ -196,8 +197,25 @@ async function wrappedOnSubmit() {
   });
 }
 
+const wrappedHandleSubmit = (event) => {
+  console.log("RuneDetails.wrappedHandleSubmit: ", handleSubmit);
+  console.log("Event:", event); // Check if event is defined
+  console.log("Default prevented?", event.defaultPrevented); // Should be true
+
+  try {
+    console.log("[BEGIN] RuneDetails.handleSubmit()");
+    const tmpResult = handleSubmit(/*onValid:*/ onSubmit, (errors) => {
+      console.log("form validation error: ", errors);
+    });
+    tmpResult(event);
+    console.log("[END] RuneDetails.handleSubmit() ", tmpResult);
+  } catch (errSubmit) {
+    console.log("RuneDetails.handleSubmit error: ", errSubmit);
+  }
+};
+
 const onSubmit = async (data: z.infer<typeof schema>) => {
-  console.log("RuneDetails.onSubmit()");
+  console.log("RuneDetails.onSubmit()", data);
 
   //
   // TODO: apply axios interceptor and token refreshing
