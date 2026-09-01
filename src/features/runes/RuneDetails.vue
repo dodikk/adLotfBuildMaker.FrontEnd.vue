@@ -121,7 +121,6 @@ const schema = z.object({
 const {
   register: registerFormField,
   handleSubmit,
-  watch,
   formState,
   setValue: setFormValue,
 } = useForm({
@@ -175,24 +174,6 @@ async function loadRunes() {
     errorText.value = (e as Error).message;
     isShowError.value = true;
   }
-}
-
-const editedFormValues = watch([
-  "name",
-  "runeShape",
-  "weaponEffectText",
-  "shieldEffectText",
-]);
-async function wrappedOnSubmit() {
-  await onSubmit({
-    //
-    // TODO: remove casts and go back to handleSubmit()
-    //
-    name: editedFormValues.value.name || "",
-    runeShape: editedFormValues.value.runeShape || "",
-    weaponEffectText: editedFormValues.value.weaponEffectText || "",
-    shieldEffectText: editedFormValues.value.shieldEffectText || "",
-  });
 }
 
 const wrappedHandleSubmit = (event) => {
