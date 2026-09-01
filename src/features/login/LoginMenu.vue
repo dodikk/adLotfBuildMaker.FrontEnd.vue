@@ -1,6 +1,10 @@
 <template>
   <div class="loginContainer">
+    <!-- 
+      TODO: maybe use <router-link> instead
+    -->
     <a href="/">Home</a>
+
     <div v-if="isAuthenticated">
       <p>Signed in as {{ user?.profile?.name }}</p>
       <p>Email: {{ user?.profile?.email }}</p>
