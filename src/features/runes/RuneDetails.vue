@@ -3,7 +3,6 @@
   <h1>Rune Details:</h1>
 
   <form @submit.prevent="wrappedHandleSubmit" v-if="!!loadedRuneDetails">
-    <!-- <form v-if="!!loadedRuneDetails"> -->
     <table>
       <tr>
         <td><label for="name">Name:</label></td>
@@ -71,7 +70,6 @@
 
     <br />
 
-    <!-- <button type="button" v-if="isAuthenticated" v-on:click="wrappedOnSubmit"> -->
     <button type="submit" v-if="isAuthenticated">
       {{ formState.isSubmitting ? "Submitting..." : "Save" }}
     </button>
@@ -128,7 +126,7 @@ const {
   setValue: setFormValue,
 } = useForm({
   schema,
-  mode: "onChange", // Validate when fields lose focus
+  mode: "onBlur", // Validate when fields lose focus
 });
 
 const toast = useToast();
