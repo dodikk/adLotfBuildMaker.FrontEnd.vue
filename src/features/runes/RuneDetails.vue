@@ -91,7 +91,6 @@
 
 <script setup lang="ts">
 import LoginMenu from "@/features/login/LoginMenu.vue";
-import axios from "axios";
 
 import { useAuth } from "@/composables/useAuth";
 import { ref, onMounted } from "vue";
@@ -106,7 +105,7 @@ import { useToast } from "vue-toast-notification";
 
 import * as runesApi from "@/services/RunesApi";
 
-const { isAuthenticated, user } = useAuth();
+const { isAuthenticated } = useAuth();
 const route = useRoute();
 
 const schema = z.object({
@@ -146,18 +145,9 @@ onMounted(async () => {
   loadRunes();
 });
 
-//
-// TODO: 1. extract axios logic to apiService class
-// TOOD: 2. add local caching sith "pinia" stores
-//
-const DEV_API_HOST = "http://localhost:5082";
-const API_HOST = import.meta.env.VITE_API_BASE_URL || DEV_API_HOST;
-
 async function loadRunes() {
   try {
-    const response = await axios.get(
-      `${API_HOST}/api/v1/runes/${route.params.runeId}`,
-    );
+    const response = await runesApi.loadSingleRuneAsync(route.params.runeId);
     if (response.status == 200) {
       loadedRuneDetails.value = response.data;
       errorText.value = "";

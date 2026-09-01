@@ -35,9 +35,9 @@
 
 <script setup lang="ts">
 import LoginMenu from "@/features/login/LoginMenu.vue";
-import axios from "axios";
 import { ref, onMounted } from "vue";
 import type { RuneDto } from "@/DTOs/Rune";
+import * as runesApi from "@/services/RunesApi";
 
 // Define reactive data
 const runes = ref<RuneDto[]>();
@@ -49,15 +49,8 @@ onMounted(async () => {
 });
 
 async function loadRunes() {
-  //
-  // TODO: 1. extract axios logic to apiService class
-  // TOOD: 2. add local caching sith "pinia" stores
-  //
-  const DEV_API_HOST = "http://localhost:5082";
-  const API_HOST = import.meta.env.VITE_API_BASE_URL || DEV_API_HOST;
-
   try {
-    const response = await axios.get(`${API_HOST}/api/v1/runes`);
+    const response = await runesApi.loadRuneListAsync();
     if (response.status == 200) {
       runes.value = response.data;
       errorText.value = "";

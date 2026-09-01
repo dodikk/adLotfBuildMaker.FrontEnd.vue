@@ -52,3 +52,16 @@ export async function putRuneAsync(
 
   return response;
 }
+
+export async function loadSingleRuneAsync(
+  runeId: string | string[] | undefined,
+) {
+  const response = await axios.get(`${API_HOST}/api/v1/runes/${runeId}`);
+
+  return response;
+}
+
+export async function loadRuneListAsync() {
+  const response = await axios.get(`${API_HOST}/api/v1/runes`);
+  return response;
+}
