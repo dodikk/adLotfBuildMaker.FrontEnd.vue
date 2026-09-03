@@ -41,9 +41,23 @@ button {
   border: 0px;
 }
 
+button:active {
+  box-shadow: 0 5px #666;
+  transform: translateY(4px);
+}
+
 .btnSubmit {
   background-color: rgb(10, 166, 218);
   color: white;
+}
+
+.btnCreateItem {
+  background-color: rgb(10, 166, 218);
+  color: white;
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
 }
 
 .btnDelete {
