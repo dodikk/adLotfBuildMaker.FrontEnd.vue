@@ -30,6 +30,15 @@
         <td>{{ singleRune.shieldEffectText }}</td>
       </tr>
     </table>
+
+    <button
+      class="btnCreateItem"
+      v-if="isAuthenticated"
+      type="button"
+      v-on:click="navToCreateScreen"
+    >
+      +
+    </button>
   </div>
 </template>
 
@@ -38,11 +47,18 @@ import LoginMenu from "@/features/login/LoginMenu.vue";
 import { ref, onMounted } from "vue";
 import type { RuneDto } from "@/DTOs/Rune";
 import * as runesApi from "@/services/RunesApi";
+import { useAuth } from "@/composables/useAuth";
+
+import { useRouter } from "vue-router";
 
 // Define reactive data
 const runes = ref<RuneDto[]>();
 const errorText = ref("");
 const isShowError = ref(false);
+
+const { isAuthenticated } = useAuth();
+
+const nav = useRouter();
 
 onMounted(async () => {
   loadRunes();
@@ -65,5 +81,9 @@ async function loadRunes() {
     errorText.value = (e as Error).message;
     isShowError.value = true;
   }
+}
+
+function navToCreateScreen() {
+  nav.push("/rune-create");
 }
 </script>
