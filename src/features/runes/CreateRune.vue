@@ -23,7 +23,7 @@
         <td>
           <select
             id="runeShape"
-            name="runeShape"
+            v-bind="registerFormField('runeShape')"
             :readonly="!isAuthenticated"
             :disabled="!isAuthenticated"
           >
@@ -70,8 +70,26 @@
 
     <br />
 
-    <button type="submit" v-if="isAuthenticated" class="btnSubmit">
-      {{ formState.isSubmitting ? "Submitting..." : "Save" }}
+    <!--
+        Not part of the model so not registered via 
+        v-bind="registerFormField()
+    -->
+    <input
+      type="checkbox"
+      id="flagShouldAddAnother"
+      v-model="shouldAddAnother"
+    />
+    <label for="flagShouldAddAnother">Add another</label>
+
+    <br />
+
+    <button
+      type="submit"
+      v-if="isAuthenticated"
+      class="btnSubmit"
+      :disabled="!formState.canSubmit"
+    >
+      {{ formState.isSubmitting ? "Submitting..." : "Create" }}
     </button>
   </form>
 </template>
@@ -84,12 +102,17 @@ import type { PostRuneDto } from "@/DTOs/Rune";
 
 import { useForm } from "@vuehookform/core";
 import { z } from "zod";
+import { useRouter } from "vue-router";
 
 import { useToast } from "vue-toast-notification";
 
 import * as runesApi from "@/services/RunesApi";
+import { ref } from "vue";
 
 const { isAuthenticated } = useAuth();
+const nav = useRouter();
+
+const shouldAddAnother = ref(false);
 
 const schema = z.object({
   name: z.string(),
@@ -109,7 +132,7 @@ const {
   formState,
 } = useForm({
   schema,
-  mode: "onBlur", // Validate when fields lose focus
+  mode: "onChange",
 });
 
 const toast = useToast();
@@ -124,11 +147,15 @@ const onSubmit = async (data: z.infer<typeof schema>) => {
     ...data,
   } as PostRuneDto);
 
-  if (response?.status !== 204) {
+  if (response?.status !== 201) {
     toast.error(response?.statusText || "unknown error");
     return;
   }
 
-  toast.success("Saved");
+  toast.success("Created");
+
+  if (!shouldAddAnother.value) {
+    nav.replace("/rune-list");
+  }
 };
 </script>
