@@ -1,5 +1,5 @@
 import { useAuth } from "@/composables/useAuth";
-import type { PutRuneDto } from "@/DTOs/Rune";
+import type { PostRuneDto, PutRuneDto } from "@/DTOs/Rune";
 import axios from "axios";
 
 const DEV_API_HOST = "http://localhost:5082";
@@ -49,6 +49,18 @@ export async function putRuneAsync(
     `${API_HOST}/api/v1/runes/${runeId}`,
     data,
   );
+
+  return response;
+}
+
+export async function postRuneAsync(data: PostRuneDto) {
+  if (!isAuthenticated) {
+    return null;
+  }
+
+  const runesApi = buildHttpClient();
+
+  const response = await runesApi.post(`${API_HOST}/api/v1/runes`, data);
 
   return response;
 }
