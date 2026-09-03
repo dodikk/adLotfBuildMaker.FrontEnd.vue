@@ -81,7 +81,6 @@
       class="btnDelete"
       type="button"
       v-if="isAuthenticated"
-      style="background-color: red"
       v-on:click="deleteRuneAsync"
     >
       Delete
