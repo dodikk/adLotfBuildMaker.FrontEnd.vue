@@ -23,7 +23,7 @@
         <td>
           <select
             id="runeShape"
-            name="runeShape"
+            v-bind="registerFormField('runeShape')"
             :readonly="!isAuthenticated"
             :disabled="!isAuthenticated"
           >
@@ -70,7 +70,12 @@
 
     <br />
 
-    <button type="submit" v-if="isAuthenticated" class="btnSubmit">
+    <button
+      type="submit"
+      v-if="isAuthenticated"
+      class="btnSubmit"
+      :disabled="!formState.canSubmit"
+    >
       {{ formState.isSubmitting ? "Submitting..." : "Save" }}
     </button>
 
@@ -95,7 +100,7 @@ import { useAuth } from "@/composables/useAuth";
 import { ref, onMounted } from "vue";
 import type { PutRuneDto, RuneDto } from "@/DTOs/Rune";
 
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 
 import { useForm } from "@vuehookform/core";
 import { z } from "zod";
@@ -106,6 +111,7 @@ import * as runesApi from "@/services/RunesApi";
 
 const { isAuthenticated } = useAuth();
 const route = useRoute();
+const nav = useRouter();
 
 const schema = z.object({
   name: z.string(),
@@ -195,5 +201,6 @@ async function deleteRuneAsync() {
   }
 
   toast.success("Deleted");
+  nav.go(-1);
 }
 </script>
