@@ -21,17 +21,11 @@
           <label for="runeShape">Shape</label>
         </td>
         <td>
-          <select
-            id="runeShape"
-            v-bind="registerFormField('runeShape')"
-            :readonly="!isAuthenticated"
-            :disabled="!isAuthenticated"
-          >
-            <option value="strength_rune">Strength Rune</option>
-            <option value="dexterity_rune">Dexterity Rune</option>
-            <option value="radiance_rune">Radiance Rune</option>
-            <option value="inferno_rune">Inferno Rune</option>
-          </select>
+          <RuneShapeDropdownField
+            :isAuthenticated
+            fieldId="runeShape"
+            :registerFormField="registerFormField"
+          />
         </td>
       </tr>
 
@@ -108,6 +102,7 @@ import { useToast } from "vue-toast-notification";
 
 import * as runesApi from "@/services/RunesApi";
 import { ref } from "vue";
+import RuneShapeDropdownField from "@/components/RuneShapeDropdownField.vue";
 
 const { isAuthenticated } = useAuth();
 const nav = useRouter();

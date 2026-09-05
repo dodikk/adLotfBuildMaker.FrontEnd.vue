@@ -21,22 +21,11 @@
           <label for="runeShape">Shape</label>
         </td>
         <td>
-          <select
-            id="runeShape"
-            v-bind="registerFormField('runeShape')"
-            :readonly="!isAuthenticated"
-            :disabled="!isAuthenticated"
-          >
-            <!-- 
-              TODO: 1. maybe better dropdown with search
-                    https://vue-multiselect.js.org/
-              TODO: 2. maybe extract similar dropdowns to a custom local component
-            -->
-            <option value="strength_rune">Strength Rune</option>
-            <option value="dexterity_rune">Dexterity Rune</option>
-            <option value="radiance_rune">Radiance Rune</option>
-            <option value="inferno_rune">Inferno Rune</option>
-          </select>
+          <RuneShapeDropdownField
+            :isAuthenticated
+            fieldId="runeShape"
+            :registerFormField="registerFormField"
+          />
         </td>
       </tr>
 
@@ -113,6 +102,7 @@ import { z } from "zod";
 import { useToast } from "vue-toast-notification";
 
 import * as runesApi from "@/services/RunesApi";
+import RuneShapeDropdownField from "@/components/RuneShapeDropdownField.vue";
 
 const { isAuthenticated } = useAuth();
 const route = useRoute();
