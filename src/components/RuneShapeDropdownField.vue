@@ -19,6 +19,7 @@ defineProps({
   //
   // TODO: fix "function in props" anti-pattern
   //       not sure yet how event would work with |v-bind=|
+  // https://michaelnthiessen.com/pass-function-as-prop/
   //
   registerFormField: Function,
 });
