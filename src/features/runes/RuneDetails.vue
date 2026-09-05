@@ -3,64 +3,7 @@
   <h1>Rune Details:</h1>
 
   <form @submit.prevent="wrappedHandleSubmit" v-if="!!loadedRuneDetails">
-    <table>
-      <tr>
-        <td><label for="name">Name:</label></td>
-        <td>
-          <input
-            id="name"
-            type="text"
-            v-bind="registerFormField('name')"
-            :readonly="!isAuthenticated"
-          />
-        </td>
-      </tr>
-
-      <tr>
-        <td>
-          <label for="runeShape">Shape</label>
-        </td>
-        <td>
-          <RuneShapeDropdownField
-            :isAuthenticated
-            fieldId="runeShape"
-            :registerFormField="registerFormField"
-          />
-        </td>
-      </tr>
-
-      <tr>
-        <td>
-          <label for="weaponEffectText">When socketed in <b>Weapon</b></label>
-        </td>
-        <td>
-          <textarea
-            id="weaponEffectText"
-            placeholder="Does this and that"
-            rows="3"
-            cols="50"
-            v-bind="registerFormField('weaponEffectText')"
-            :readonly="!isAuthenticated"
-          />
-        </td>
-      </tr>
-
-      <tr>
-        <td>
-          <label for="shieldEffectText">When socketed in <b>Shield</b></label>
-        </td>
-        <td>
-          <textarea
-            id="shieldEffectText"
-            placeholder="Does this and that"
-            rows="3"
-            cols="50"
-            v-bind="registerFormField('shieldEffectText')"
-            :readonly="!isAuthenticated"
-          />
-        </td>
-      </tr>
-    </table>
+    <EditRuneFields :isAuthenticated :registerFormField />
 
     <br />
 
@@ -102,7 +45,7 @@ import { z } from "zod";
 import { useToast } from "vue-toast-notification";
 
 import * as runesApi from "@/services/RunesApi";
-import RuneShapeDropdownField from "@/components/RuneShapeDropdownField.vue";
+import EditRuneFields from "@/features/runes/components/EditRuneFields.vue";
 
 const { isAuthenticated } = useAuth();
 const route = useRoute();
