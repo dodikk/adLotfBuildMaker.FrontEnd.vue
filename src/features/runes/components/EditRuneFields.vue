@@ -1,8 +1,8 @@
 <template>
-  <table>
-    <tr>
-      <td><label for="name">Name:</label></td>
-      <td>
+  <table class="dataTable">
+    <tr class="tr_data_table">
+      <td class="td_data_table"><label for="name">Name:</label></td>
+      <td class="td_data_table">
         <input
           id="name"
           type="text"
@@ -12,11 +12,11 @@
       </td>
     </tr>
 
-    <tr>
-      <td>
+    <tr class="tr_data_table">
+      <td class="td_data_table">
         <label for="runeShape">Shape</label>
       </td>
-      <td>
+      <td class="td_data_table">
         <RuneShapeDropdownField
           :isAuthenticated
           fieldId="runeShape"
@@ -25,11 +25,11 @@
       </td>
     </tr>
 
-    <tr>
-      <td>
+    <tr class="tr_data_table">
+      <td class="td_data_table">
         <label for="weaponEffectText">When socketed in <b>Weapon</b></label>
       </td>
-      <td>
+      <td class="td_data_table">
         <textarea
           id="weaponEffectText"
           placeholder="Does this and that"
@@ -41,11 +41,11 @@
       </td>
     </tr>
 
-    <tr>
-      <td>
+    <tr class="tr_data_table">
+      <td class="td_data_table">
         <label for="shieldEffectText">When socketed in <b>Shield</b></label>
       </td>
-      <td>
+      <td class="td_data_table">
         <textarea
           id="shieldEffectText"
           placeholder="Does this and that"
