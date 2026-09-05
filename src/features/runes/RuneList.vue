@@ -8,6 +8,11 @@
   </div>
   <div v-else>
     <table>
+      <!-- 
+        TODO: replace html table with multiselect table lib
+        * https://hc200ok.github.io/vue3-easy-data-table-doc/features/multiple-selecting.html
+      -->
+
       <tr>
         <th>Name</th>
         <th>Shape</th>

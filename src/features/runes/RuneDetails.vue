@@ -27,6 +27,11 @@
             :readonly="!isAuthenticated"
             :disabled="!isAuthenticated"
           >
+            <!-- 
+              TODO: 1. maybe better dropdown with search
+                    https://vue-multiselect.js.org/
+              TODO: 2. maybe extract similar dropdowns to a custom local component
+            -->
             <option value="strength_rune">Strength Rune</option>
             <option value="dexterity_rune">Dexterity Rune</option>
             <option value="radiance_rune">Radiance Rune</option>
