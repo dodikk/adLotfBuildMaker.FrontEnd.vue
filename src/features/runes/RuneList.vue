@@ -14,6 +14,7 @@
       @click-row="showRuneDetails"
       alternating
       border-cell
+      hide-footer="false"
     >
       <template #item-name="{ name, id }">
         <router-link
