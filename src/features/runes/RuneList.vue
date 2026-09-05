@@ -7,34 +7,25 @@
     <p>Error: {{ errorText }}</p>
   </div>
   <div v-else>
-    <table>
-      <!-- 
-        TODO: replace html table with multiselect table lib
-        * https://hc200ok.github.io/vue3-easy-data-table-doc/features/multiple-selecting.html
-      -->
-
-      <tr>
-        <th>Name</th>
-        <th>Shape</th>
-        <th>Weapon Effect</th>
-        <th>Shield Effect</th>
-      </tr>
-      <tr v-for="singleRune in runes" :key="singleRune.id">
-        <td>
-          <router-link
-            :to="{
-              name: 'RuneDetails',
-              params: { runeId: singleRune.id },
-            }"
-          >
-            {{ singleRune.name }}
-          </router-link>
-        </td>
-        <td>{{ singleRune.runeShape }}</td>
-        <td>{{ singleRune.weaponEffectText }}</td>
-        <td>{{ singleRune.shieldEffectText }}</td>
-      </tr>
-    </table>
+    <EasyDataTable
+      v-model:items-selected="itemsSelected"
+      :items="runes"
+      :headers
+      @click-row="showRuneDetails"
+      alternating
+      border-cell
+    >
+      <template #item-name="{ name, id }">
+        <router-link
+          :to="{
+            name: 'RuneDetails',
+            params: { runeId: id },
+          }"
+        >
+          {{ name }}
+        </router-link>
+      </template>
+    </EasyDataTable>
 
     <button
       class="btnCreateItem"
@@ -55,9 +46,20 @@ import * as runesApi from "@/services/RunesApi";
 import { useAuth } from "@/composables/useAuth";
 
 import { useRouter } from "vue-router";
+import type { Item, Header, ClickRowArgument } from "vue3-easy-data-table";
 
 // Define reactive data
-const runes = ref<RuneDto[]>();
+const itemsSelected = ref<Item[]>([]);
+const runeItems = ref<Item[]>([]);
+
+const headers = ref<Header[]>([
+  { text: "Name", value: "name", sortable: true },
+  { text: "Shape", value: "runeShape", sortable: true },
+  { text: "Weapon Effect", value: "weaponEffectText", sortable: true },
+  { text: "Shield Effect", value: "shieldEffectText", sortable: true },
+]);
+
+const runes = ref<RuneDto[]>([]);
 const errorText = ref("");
 const isShowError = ref(false);
 
@@ -74,15 +76,18 @@ async function loadRunes() {
     const response = await runesApi.loadRuneListAsync();
     if (response.status == 200) {
       runes.value = response.data;
+      runeItems.value = response.data;
       errorText.value = "";
       isShowError.value = false;
     } else {
       runes.value = [];
+      runeItems.value = [];
       errorText.value = response.statusText;
       isShowError.value = true;
     }
   } catch (e) {
     runes.value = [];
+    runeItems.value = [];
     errorText.value = (e as Error).message;
     isShowError.value = true;
   }
@@ -91,4 +96,13 @@ async function loadRunes() {
 function navToCreateScreen() {
   nav.push("/rune-create");
 }
+
+const showRuneDetails = (item: ClickRowArgument) => {
+  console.log("showRuneDetails", item);
+
+  nav.push({
+    name: "RuneDetails",
+    params: { runeId: item.id },
+  });
+};
 </script>
