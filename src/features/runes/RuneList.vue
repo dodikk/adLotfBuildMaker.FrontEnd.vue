@@ -28,14 +28,31 @@
       </template>
     </EasyDataTable>
 
-    <button
-      class="btnCreateItem"
-      v-if="isAuthenticated"
-      type="button"
-      v-on:click="navToCreateScreen"
-    >
-      +
-    </button>
+    <table class="invisibleTable">
+      <tr>
+        <td>
+          <button
+            class="btnCreateItem"
+            v-if="isAuthenticated"
+            type="button"
+            v-on:click="navToCreateScreen"
+          >
+            +
+          </button>
+        </td>
+
+        <td>
+          <button
+            class="btnDelete"
+            v-if="isAuthenticated && !!itemsSelected.length"
+            type="button"
+            v-on:click="onDeleteMultipleClicked"
+          >
+            Delete Selected Items
+          </button>
+        </td>
+      </tr>
+    </table>
   </div>
 </template>
 
@@ -96,6 +113,10 @@ async function loadRunes() {
 
 function navToCreateScreen() {
   nav.push("/rune-create");
+}
+
+function onDeleteMultipleClicked() {
+  console.log("onDeleteMultipleClicked()");
 }
 
 const showRuneDetails = (item: ClickRowArgument) => {
