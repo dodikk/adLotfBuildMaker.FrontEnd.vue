@@ -66,6 +66,9 @@ import { useAuth } from "@/composables/useAuth";
 import { useRouter } from "vue-router";
 import type { Item, Header, ClickRowArgument } from "vue3-easy-data-table";
 
+import { useToast } from "vue-toast-notification";
+const toast = useToast();
+
 // Define reactive data
 const itemsSelected = ref<Item[]>([]);
 const runeItems = ref<Item[]>([]);
@@ -90,6 +93,8 @@ onMounted(async () => {
 });
 
 async function loadRunes() {
+  itemsSelected.value = [];
+
   try {
     const response = await runesApi.loadRuneListAsync();
     if (response.status == 200) {
@@ -115,8 +120,23 @@ function navToCreateScreen() {
   nav.push("/rune-create");
 }
 
-function onDeleteMultipleClicked() {
+async function onDeleteMultipleClicked() {
   console.log("onDeleteMultipleClicked()");
+
+  const listOfIdsToDelete = itemsSelected.value.map((r) => (r as RuneDto).id);
+
+  try {
+    const response = await runesApi.deleteMultipleRunesAsync(listOfIdsToDelete);
+
+    if (response?.status == 204) {
+      await toast.success(`${listOfIdsToDelete.length} deleted successfully`);
+      await loadRunes();
+    } else {
+      await toast.error(`Unexpected response code: ${response?.status}`);
+    }
+  } catch (err) {
+    await toast.error(JSON.stringify(err));
+  }
 }
 
 const showRuneDetails = (item: ClickRowArgument) => {

@@ -35,6 +35,20 @@ export async function deleteRuneAsync(runeId: string | string[] | undefined) {
   return response;
 }
 
+export async function deleteMultipleRunesAsync(multipleIDs: string[]) {
+  if (!isAuthenticated) {
+    return null;
+  }
+
+  const runesApi = buildHttpClient();
+  const absEndpointUrl = `${API_HOST}/api/v1/runes/delete-multiple`;
+  const response = await runesApi.post(absEndpointUrl, {
+    runeIdsMultiple: multipleIDs,
+  });
+
+  return response;
+}
+
 export async function putRuneAsync(
   runeId: string | string[] | undefined,
   data: PutRuneDto,
